@@ -240,41 +240,6 @@
   color: var(--foreground);
 }
 
-@media (max-width: 768px) {
-  .hero {
-    min-height: 70vh; /* slightly less than full screen on mobile */
-    display: flex;
-    align-items: flex-start; /* keep content from being vertically squashed */
-    padding-top: 5rem; /* add space for header */
-  }
-
-  .hero-bg img {
-    height: 100%;
-    min-height: 400px; /* ensures image doesn't shrink too much */
-    object-position: center top; /* keeps main subject visible */
-  }
-
-  .hero-content {
-    padding: 2rem;
-    max-width: 100%; /* full width on mobile */
-  }
-
-  .hero h1 {
-    font-size: 1.75rem;
-    line-height: 1.2;
-  }
-
-  .hero p {
-    font-size: 0.875rem;
-    max-width: 100%;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-}
-
 
 .hero-bg img {
   width: 100%;
@@ -364,6 +329,93 @@
   background: rgba(255,255,255,0.9);
   color: #000;
 }
+
+@media (max-width: 768px) {
+  /* Mobile Header */
+  .header {
+    background: #ffffff; /* solid white */
+    padding: 1rem 0; /* slightly smaller padding */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* optional subtle shadow for separation */
+  }
+
+  /* Hero spacing from header */
+  .hero-content {
+    margin-top: 4rem; /* space between header and text */
+  }
+}
+
+
+@media (max-width: 768px) {
+  .hero-content {
+    color: #000000; /* black text for mobile */
+  }
+
+  .hero-content .hero-label,
+  .hero-content h1,
+  .hero-content p,
+  .hero-content .btn,
+  .hero-content .btn-outline {
+    color: #000000; /* ensure all text inside is black */
+  }
+
+  .hero-content .btn-outline {
+    border-color: #000000;
+  }
+
+  .hero-content .btn {
+    background: #000000; /* optional: keep primary button black */
+    color: #ffffff; /* text on primary button remains white */
+  }
+}
+
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 70vh; /* slightly shorter than desktop, still fills screen */
+    position: relative;
+  }
+
+  .hero-bg img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ensures full coverage */
+    object-position: center center; /* keeps main part visible */
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+  }
+
+  .hero-content {
+    position: relative; /* stay on top */
+    z-index: 10;
+    max-width: 100%;
+    padding: 2rem;
+    margin-top: 3rem; /* space from header */
+    background: rgba(255, 255, 255, 0.8); /* optional: slightly transparent for readability */
+    border-radius: 8px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 0.875rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
 
 /* Animation */
 @keyframes fadeInUp {
