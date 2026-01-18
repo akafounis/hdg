@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HATZIORFANOS Group - A driving force in the Greek market for over three decades, known for excellence in design and innovation.">
+  <title>HATZIORFANOS Group - Premium Design & Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #000000;
+      --card: #ffffff;
+      --muted: #f5f5f5;
+      --muted-foreground: #737373;
+      --accent: #e5e5e5;
+      --primary: #000000;
+      --primary-foreground: #ffffff;
+      --secondary: #f5f5f5;
+      --border: #000000;
+      --gold: #b8965c;
+      --gold-light: #d4bc8a;
+      --charcoal: #262b36;
+      --cream: #f7f5f2;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 5rem 0;
+    }
+
+    .label-uppercase {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+    }
+
+    .heading-section {
+      font-size: 2rem;
+      font-weight: 300;
+      font-family: var(--font-mono);
+    }
+
+    .line-separator {
+      width: 4rem;
+      height: 1px;
+      background: var(--accent);
+      margin: 1rem auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--primary);
+      color: var(--primary-foreground);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--foreground);
+      color: var(--background);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--foreground);
+    }
+
+    .btn-outline:hover {
+      background: var(--foreground);
+      color: var(--background);
+    }
+
+    /* Header */
+    /* Header Enhancements */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 0;
+  background: rgba(0,0,0,0.45); /* dark semi-transparent */
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header.scrolled {
+  background: rgba(0,0,0,0.75); /* slightly darker on scroll */
+  padding: 0.75rem 0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.header .section-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  height: 2.5rem;
+  transition: all 0.3s;
+  background: rgba(255,255,255,0.9); /* solid light background for readability */
+
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav a {
+  font-size: 0.875rem;
+  color: #fff;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.nav a:hover {
+  color: var(--gold);
+}
+
+.nav .btn {
+  padding: 0.6rem 1.5rem;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  background: var(--gold);
+  color: #000;
+  border: none;
+  transition: all 0.3s;
+}
+
+.nav .btn:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Mobile Hamburger */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+
+  .header .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .header .menu-toggle div {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    transition: all 0.3s;
+  }
+}
+
+
+    /* Hero Section */
+   /* Hero Enhancements */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #000; /* fallback */
+  color: var(--foreground);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 70vh; /* slightly less than full screen on mobile */
+    display: flex;
+    align-items: flex-start; /* keep content from being vertically squashed */
+    padding-top: 5rem; /* add space for header */
+  }
+
+  .hero-bg img {
+    height: 100%;
+    min-height: 400px; /* ensures image doesn't shrink too much */
+    object-position: center top; /* keeps main subject visible */
+  }
+
+  .hero-content {
+    padding: 2rem;
+    max-width: 100%; /* full width on mobile */
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 0.875rem;
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65) contrast(1.1); /* darken slightly for text readability */
+  transition: transform 1.5s ease;
+}
+
+.hero-bg img:hover {
+  transform: scale(1.05); /* subtle zoom on hover */
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.55), rgba(0,0,0,0.2));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+  padding: 3rem 2rem;
+  background: rgba(255,255,255,0); /* remove solid background */
+  color: #fff;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.hero-label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: #fff;
+}
+
+.hero h1 .accent {
+  color: var(--gold);
+}
+
+.hero p {
+  font-size: 1.125rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: 1px solid var(--gold);
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.9);
+  color: #000;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .hero-content {
+    padding: 2rem 1rem;
+  }
+}
+
+
+    /* Journey Section */
+    .journey {
+      background: var(--card);
+    }
+.timeline {
+  position: relative;
+  margin-top: 4rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--gold-light),
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.timeline-event {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 4rem;
+  width: 50%;
+  padding: 0 2rem;
+}
+
+.timeline-event:nth-child(even) {
+  margin-left: auto;
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 0.75rem;
+  left: 100%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--background);
+  box-shadow: 0 0 0 6px rgba(184, 150, 92, 0.15);
+}
+
+.timeline-event:nth-child(even) .timeline-marker {
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.timeline-content {
+  background: var(--background);
+  border: 1px solid var(--accent);
+  padding: 1.75rem;
+  max-width: 360px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.timeline-title {
+  font-size: 1.125rem;
+  font-family: var(--font-serif);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-desc {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.7;
+  font-family: var(--font-sans);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 1rem;
+  }
+
+  .timeline-event,
+  .timeline-event:nth-child(even) {
+    width: 100%;
+    padding-left: 3rem;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .timeline-marker {
+    left: 1rem !important;
+    transform: translateX(-50%);
+  }
+}
+
+    /* Values Section */
+    .values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.value-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.value-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.value-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+.value-card p {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .values-grid {
+    gap: 1.5rem;
+  }
+
+  .value-card {
+    padding: 1.5rem 1rem;
+  }
+}
+
+
+    /* Brands Section */
+    /* Featured Brand */
+.featured-brand-container {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+  background: var(--secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+}
+
+.featured-brand-image {
+  flex: 1;
+  min-width: 300px;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+.featured-brand-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.featured-brand-container:hover .featured-brand-image img {
+  transform: scale(1.05);
+}
+
+.featured-brand-content {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.btn-featured {
+  background: var(--gold);
+  color: #000;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.btn-featured:hover {
+  background: var(--gold-light);
+  color: #000;
+}
+
+/* Brand Grid */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.brand-card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.brand-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.brand-card-image {
+  height: 220px;
+  overflow: hidden;
+}
+
+.brand-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.brand-card:hover .brand-card-image img {
+  transform: scale(1.05);
+}
+
+.brand-card-content {
+  padding: 1.5rem;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+
+    /* News Section */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .article-image {
+      height: 12rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s;
+    }
+
+    .article-card:hover .article-image img {
+      transform: scale(1.05);
+    }
+
+    .article-category {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255,255,255,0.9);
+      border-radius: 1rem;
+    }
+
+    .article-content {
+      padding: 1.5rem;
+    }
+
+    .article-date {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-bottom: 0.75rem;
+      font-family: var(--font-mono);
+    }
+
+    .article-card h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-mono);
+    }
+
+    .article-card p {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-bottom: 1rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-size: 2.5rem;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .contact p {
+      opacity: 0.8;
+      margin-bottom: 2rem;
+      font-size: 1.125rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .contact-item span {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding: 0.75rem 0;
+      color: var(--primary-foreground);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-bottom-color: var(--gold-light);
+    }
+
+    .form-group textarea {
+      resize: none;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary-foreground);
+      color: var(--primary);
+      border: none;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      height: 2rem;
+      filter: brightness(0) invert(1);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer p {
+      font-size: 0.875rem;
+      opacity: 0.7;
+      line-height: 1.7;
+    }
+
+    .footer h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-mono);
+    }
+
+    .footer-contact li {
+      list-style: none;
+      font-size: 0.875rem;
+      opacity: 0.7;
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-contact .label {
+      color: var(--gold);
+    }
+
+    .footer-brands {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .footer-brand:hover {
+      opacity: 1;
+    }
+
+    .footer-brand img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom a {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transition: opacity 0.3s;
+    }
+
+    .footer-bottom a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .featured-brand,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .featured-brand-image {
+        height: 300px;
+      }
+      
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-content {
+        padding: 2rem;
+      }
+      
+      .brand-grid,
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="section-container">
+      <a href="#">
+        <img src="https://astate-hg.com/wp-content/uploads/2025/04/Product_Image__1000_x_1000_p.png" alt="HATZIORFANOS GROUP" class="header-logo">
+      </a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#values">Values</a>
+        <a href="#brands">Brands</a>
+        <a href="#news">News</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&h=1080&fit=crop" alt="Luxury kitchen interior">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="section-container">
+      <div class="hero-content">
+        <span class="hero-label">Since 1989</span>
+        <h1>Welcome to<br><span class="accent">HATZIORFANOS</span> Group</h1>
+        <p>For over three decades, HATZIORFANOS Group has been a driving force in the Greek market, evolving from a family-owned business into a dynamic group of companies known for its excellence in design and innovation.</p>
+        <div class="hero-buttons">
+          <a href="#journey" class="btn">Legacy & Future →</a>
+          <a href="#brands" class="btn btn-outline">Our Brands</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Section -->
+  <section id="journey" class="section-padding journey">
+    <div class="section-container">
+      <div style="text-align: center;">
+        <span class="label-uppercase">Our History</span>
+        <h2 class="heading-section">A Journey of Growth</h2>
+        <div class="line-separator"></div>
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">1989</span>
+          <h3 class="timeline-title">The Beginning</h3>
+          <p class="timeline-desc">Group's entry into the kitchen furniture & wardrobe market in Greece.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">1998</span>
+          <h3 class="timeline-title">Strategic Partnerships</h3>
+          <p class="timeline-desc">Becomes the official representative of Bauformat, Ballerina, and Burger kitchens.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2000</span>
+          <h3 class="timeline-title">Retail Expansion</h3>
+          <p class="timeline-desc">Expands retail presence by owning 3 stores in the Attica region.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2005</span>
+          <h3 class="timeline-title">Premium Portfolio</h3>
+          <p class="timeline-desc">Introduces SieMatic to the Greek market as its exclusive representative.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2009</span>
+          <h3 class="timeline-title">Biente Acquisition</h3>
+          <p class="timeline-desc">Acquisition of Biente, expanding the Group's influence in the furniture sector.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2010</span>
+          <h3 class="timeline-title">Nationwide Presence</h3>
+          <p class="timeline-desc">Rapid growth leads to 10 owned stores across Greece.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2017</span>
+          <h3 class="timeline-title">Brand Unification</h3>
+          <p class="timeline-desc">Merger of Biente and Möbel Art, forming a unified and stronger furniture brand.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2020</span>
+          <h3 class="timeline-title">High-End Design</h3>
+          <p class="timeline-desc">Begins representation of Àper and Boffi in Greece.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2022</span>
+          <h3 class="timeline-title">Real Estate Venture</h3>
+          <p class="timeline-desc">Launches A.State Boutique Real Estate Agency, marking expansion into luxury real estate.</p>
+        </div>
+        
+        <div class="timeline-event">
+          <div class="timeline-marker"></div>
+          <span class="timeline-year">2025</span>
+          <h3 class="timeline-title">The Future</h3>
+          <p class="timeline-desc">Stay tuned for the next chapter in our journey!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section id="values" class="section-padding values">
+  <div class="section-container">
+    <div style="text-align: center; max-width: 600px; margin: 0 auto 4rem;">
+      <span class="label-uppercase">What Drives Us</span>
+      <h2 class="heading-section">Our Values</h2>
+      <p style="color: var(--muted-foreground); font-family: var(--font-mono); font-size: 0.875rem;">
+        At HATZIORFANOS Group, our principles guide every decision, innovation, and collaboration.
+      </p>
+      <div class="line-separator"></div>
+    </div>
+
+    <div class="values-grid">
+      <!-- Value 1 -->
+      <div class="value-card">
+        <div class="value-icon">🌟</div>
+        <h3>Excellence</h3>
+        <p>We consistently deliver the highest standards in every product, service, and experience.</p>
+      </div>
+
+      <!-- Value 2 -->
+      <div class="value-card">
+        <div class="value-icon">💡</div>
+        <h3>Innovation</h3>
+        <p>Innovation is in our DNA. We embrace creativity to transform spaces and ideas.</p>
+      </div>
+
+      <!-- Value 3 -->
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h3>Integrity</h3>
+        <p>We build trust through transparency, honesty, and ethical practices in all we do.</p>
+      </div>
+
+      <!-- Value 4 -->
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <h3>Sustainability</h3>
+        <p>Our commitment to sustainability ensures we care for our communities and environment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Brands Section -->
+  <section id="brands" class="section-padding brands">
+  <div class="section-container">
+    <div style="text-align: center;">
+      <span class="label-uppercase">Our Portfolio</span>
+      <h2 class="heading-section">Meet Our Brands</h2>
+      <p style="color: var(--muted-foreground); max-width: 42rem; margin: 1rem auto; font-family: var(--font-mono); font-size: 0.875rem;">
+        Explore our dynamic portfolio of brands, each dedicated to quality and innovation.
+      </p>
+      <div class="line-separator"></div>
+    </div>
+
+    <!-- Featured Brand -->
+    <div class="featured-brand-container">
+      <div class="featured-brand-image">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&h=600&fit=crop" alt="Biente - Redefining Modern Living">
+      </div>
+      <div class="featured-brand-content">
+        <span class="label-uppercase">Featured Brand</span>
+        <h3>Biente</h3>
+        <p class="tagline">Redefining Modern Living</p>
+        <div class="keywords">
+          <span class="keyword">Timelessness</span>
+          <span class="keyword">Revolutionary Design</span>
+          <span class="keyword">Reliability</span>
+          <span class="keyword">Functionality</span>
+        </div>
+        <p style="color: var(--muted-foreground); font-family: var(--font-mono); font-size: 0.875rem; margin-bottom: 2rem;">
+          From Italian and German kitchen furniture, bathrooms, wardrobes, and tiles, Biente transforms essential spaces into areas of inspiration and confidence.
+        </p>
+        <a href="#biente" class="btn btn-featured">Discover Biente →</a>
+      </div>
+    </div>
+
+    <!-- Other Brands -->
+    <div class="brand-grid">
+      <!-- Example Brand Card -->
+      <div class="brand-card">
+        <div class="brand-card-image">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop" alt="Àper - Architectural Solutions">
+        </div>
+        <div class="brand-card-content">
+          <h3>Àper</h3>
+          <p class="tagline">Architectural Solutions</p>
+          <p>Inspiring architectural solutions for modern living. Àper brings innovative design concepts that blend form and function seamlessly.</p>
+          <a href="#aper" class="btn btn-outline btn-small">Learn More →</a>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-card-image">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&h=400&fit=crop" alt="A.State - Luxury Real Estate">
+        </div>
+        <div class="brand-card-content">
+          <h3>A.State</h3>
+          <p class="tagline">Luxury Real Estate</p>
+          <p>Luxury real estate redefined, offering exclusive properties in prime locations across Greece.</p>
+          <a href="#astate" class="btn btn-outline btn-small">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-padding contact">
+    <div class="section-container">
+      <div class="contact-grid">
+        <div>
+          <span class="label-uppercase" style="color: var(--gold-light);">Get in Touch</span>
+          <h2>Reach Out to Us</h2>
+          <p>Get in touch with our team to explore partnerships, collaborations, and inquiries. We would be delighted to hear from you.</p>
+          
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span>Email</span>
+                <a href="mailto:info@hatziorfanos.gr" style="display: block;">info@hatziorfanos.gr</a>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span>Phone</span>
+                <a href="tel:+302101234567" style="display: block;">+30 210 123 4567</a>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span>Location</span>
+                <p style="margin: 0;">Athens, Greece</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="your@email.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" placeholder="How can we help?">
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div>
+          <img src="https://astate-hg.com/wp-content/uploads/2025/04/Product_Image__1000_x_1000_p.png" alt="HATZIORFANOS GROUP" class="footer-logo">
+          <p>"Shaping the future of interior solutions through strategic growth, innovation, and premium design excellence."</p>
+        </div>
+        
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><span class="label">E:</span> <a href="mailto:connect@hatziorfanosgroup.gr">connect@hatziorfanosgroup.gr</a></li>
+            <li><span class="label">HQ:</span> Kifisias 186, Chalandri 152 31</li>
+            <li><span class="label">P:</span> <a href="tel:+302106747300">210 674 7300</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4>Our Brands</h4>
+          <div class="footer-brands">
+            <a href="#biente" class="footer-brand">
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop" alt="Biente">
+            </a>
+            <a href="#aper" class="footer-brand">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=100&h=100&fit=crop" alt="Àper">
+            </a>
+            <a href="#astate" class="footer-brand">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=100&h=100&fit=crop" alt="A.State">
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <a href="#terms">Terms of Use</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
